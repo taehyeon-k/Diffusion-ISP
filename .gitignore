@@ -10,4 +10,4 @@
 # allow common project files
 !.gitignore
 !README.md
-!./configs/config.yaml
+!configs/config.yaml

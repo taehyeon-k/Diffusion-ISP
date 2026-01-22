@@ -1,0 +1,46 @@
+model:
+  base_model: "black-forest-labs/FLUX.1-Kontext-dev"  #Flux Model Name
+  lora_rank: 32                                       #LoRA Rank
+  include_cond: False                                 #Whether to include condition image or not
+  prompt: ""                                          #Prompt to use for training
+  timesteps: 250                                      #Number of bins for diffusion time (0–1)
+  resolution: 512                                     #Input image resolution (org image not latent)
+
+  #ISP
+  n_isp: 1                                            #Number of ISPs to train (if n_isp > 1, then automatically Multi ISP setting)
+  isp_emb_dim: 1024                                   #ISP embeddings dimenstion
+
+random_seed: 42       
+dtype: "bf16"                                           
+
+#wandb
+wandb_project: "Diffusion_ISP"                        #wandb project name          
+wandb_name: "flux_14promax_0.2data"                   #wandb run name          
+val_images_save_dir: ""                               #dir to save imgs
+
+#data
+root_dir: "/workspace/datasets/fivecam/cache_data_512/"  #Data root dir
+chosen_isps: ["Apple-iPhone14ProMax"]                    #[] for all ISP training
+num_workers: 6
+batch_size: 6
+gradient_accumulation_steps: 2
+
+#optimization
+lr: 0.0001
+weight_decay: 0.01
+warmup_ratio: 0.05                                    #for cosine scehduler
+
+#training
+num_epochs: 1500
+val_interval_epochs: 25
+val_start: 0
+
+
+
+#paths
+out_dir: ""                           #Accelerator out dir
+ckpt_dir: ""                          #checkpoint save dir
+src_cfg_path: ""                      #config path for saving
+ckpt_name: "ckpt.pth"                 #save checkpoint name
+cfg_name: "config.yaml"               #save config name
+
