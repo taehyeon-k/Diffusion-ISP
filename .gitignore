@@ -1,0 +1,13 @@
+# ignore everything
+*
+
+# but keep directories (so git can traverse)
+!*/
+
+# allow python files
+!*.py
+
+# allow common project files
+!.gitignore
+!README.md
+!./configs/config.yaml
