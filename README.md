@@ -19,11 +19,11 @@ flux/
   ├── data/
   │     ├── data.py                       # Data pipeline helpers
   │     ├── dataset.py                    # Dataset definitions
-  │     └── cache_xyz_latents_fivecam.py  # Cache VAE encoded Latent
+  │     └── cache_xyz_latents_fivecam.py  # Cache VAE encoded latent
   ├── utils/
   │     ├── utils.py                      # General utilities
   │     └── transfer_loss.py              # Loss function
-  ├── classifier/
+  └── classifier/
         ├── train_classifier.py           # Train camera classifier
         └── cache_feature.py              # Cache classifier features
 ```
