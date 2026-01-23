@@ -29,12 +29,16 @@ flux/
 ```
 
 ## How to Run
-1) Update `flux/configs/config.yaml` with your paths and settings.
-2) Start training:
+1) Cache VAE-encoded latents for the fivecam dataset. Update Config inside `flux/data/cache_xyz_latents_fivecam.py`, then run:
+```bash
+python data/cache_xyz_latents_fivecam.py
+```
+2) Update `flux/configs/config.yaml` with your paths and settings.
+3) Start training:
 ```bash
 python run.py --config configs/config.yaml
 ```
-3) Run Inference (if needed):
+4) Run Inference (if needed):
 ```bash
 python test.py --config /path/to/config.yaml --ckpt /path/to/ckpt.pth --src_dir /path/to/xyz_images/
 ```
