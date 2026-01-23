@@ -81,7 +81,7 @@ class Flux_ISP(nn.Module):
         if isp_id.shape[0] != pooled.shape[0]:
             raise ValueError("isp_id must match batch size.")
         
-        if self.isp_emb is not None:
+        if self.isp_embed is not None:
             isp_emb = self.isp_embed(isp_id)
             isp_proj = self.isp_proj(isp_emb).to(dtype=pooled.dtype)
             return pooled + isp_proj
@@ -177,7 +177,7 @@ class Flux_ISP(nn.Module):
         return pred, packed_target
     
     @torch.no_grad()
-    def generate(self, src, cond = None, prompt = "",steps=20, guidance_scale=1.0, is_val = True, isp_id=None, isp_feat = None):
+    def generate(self, src, cond = None, prompt = "",steps=20, guidance_scale=1.0, is_val = True, isp_id=None):
         """
         Runs Inference: Turns XYZ Latent (src) -> RGB Latent (tgt)
         
