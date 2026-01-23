@@ -259,7 +259,8 @@ def main():
         grid_out = os.path.join(args.out_dir, f"grid_{src_path.stem}.png")
         save_image(grid, grid_out)
 
-    print("----------------Result Summary----------------")
-    print(f"PSNR: {np.mean(psnr):.3f} SSIM: {np.mean(ssim):.3f} DeltaE2000: {np.mean(de2000):.3f}")
+    if tgt_imgs is not None:
+        print("----------------Result Summary----------------")
+        print(f"PSNR: {np.mean(psnr):.3f} SSIM: {np.mean(ssim):.3f} DeltaE2000: {np.mean(de2000):.3f}")
 if __name__ == "__main__":
     main()
