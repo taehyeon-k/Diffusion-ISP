@@ -40,5 +40,15 @@ python run.py --config configs/config.yaml
 ```
 4) Run Inference (if needed):
 ```bash
-python test.py --config /path/to/config.yaml --ckpt /path/to/ckpt.pth --src_dir /path/to/xyz_images/
+python test.py --ckpt_dir /path/to/ckpt_dir --src_dir /path/to/xyz_images/
 ```
+
+## test.py Notes
+- `--src_dir` should contain XYZ (raw) input images. The script will process each file in this directory.
+- If you provide `--tgt_dir`, the target RGB image must have the same filename as its corresponding source image in `--src_dir`.
+- If a matching target is available, PSNR/SSIM/DeltaE2000 are printed per file and a mean summary is reported at the end.
+- Outputs are saved as grid images in `--out_dir`.
+- Grid layout:
+  - If no condition image is provided: 3 columns (XYZ, RGB target, output w/o cond + prompt).
+  - If a condition image is provided: 4 columns (XYZ, RGB target, output w/o cond + prompt, output w/ cond + prompt).
+
